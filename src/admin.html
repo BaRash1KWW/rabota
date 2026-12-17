@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Администрирование — Библиотека</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/input.css" />
+  <script type="module" src="./js/books.js"></script>
+</head>
+<body class="min-h-screen bg-bg px-4 py-8 font-main text-text">
+  <main class="mx-auto max-w-6xl">
+    <header class="mb-8 flex flex-wrap items-center justify-between gap-4">
+      <div><p class="text-sm font-semibold uppercase tracking-wide text-primary">Библиотека</p><h1 class="text-3xl font-bold">Управление книгами</h1></div>
+      <button id="logout-button" class="rounded-lg border border-accent bg-surface px-5 py-3 font-semibold hover:bg-gray-100">Выйти</button>
+    </header>
+
+    <section class="mb-8 rounded-lg border border-accent bg-surface p-6 shadow-sm">
+      <h2 class="mb-4 text-xl font-bold">Добавить книгу</h2>
+      <form id="book-form" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <label class="text-sm font-semibold">Название
+          <input class="mt-2 h-11 w-full rounded-lg border border-accent px-3 font-normal" name="title" required />
+        </label>
+        <label class="text-sm font-semibold">Автор
+          <input class="mt-2 h-11 w-full rounded-lg border border-accent px-3 font-normal" name="author" required />
+        </label>
+        <label class="text-sm font-semibold">Год
+          <input class="mt-2 h-11 w-full rounded-lg border border-accent px-3 font-normal" name="year" type="number" min="0" step="1" required />
+        </label>
+        <label class="text-sm font-semibold">Жанр
+          <input class="mt-2 h-11 w-full rounded-lg border border-accent px-3 font-normal" name="genre" required />
+        </label>
+        <button class="h-11 rounded-lg bg-primary px-5 font-semibold text-white hover:brightness-90 disabled:opacity-60 sm:col-span-2 lg:col-span-4" type="submit">Добавить книгу</button>
+      </form>
+    </section>
+
+    <p id="admin-message" class="hidden" role="status"></p>
+
+    <section class="overflow-hidden rounded-lg border border-accent bg-surface shadow-sm">
+      <div class="border-b border-accent px-6 py-4"><h2 class="text-xl font-bold">Список книг</h2></div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-gray-100"><tr><th class="px-3 py-3">Название</th><th class="px-3 py-3">Автор</th><th class="px-3 py-3">Год</th><th class="px-3 py-3">Жанр</th><th class="px-3 py-3">Действия</th></tr></thead>
+          <tbody id="books-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
